@@ -1,0 +1,193 @@
+/* ✅ Reset and Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body{ font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
+
+/* ✅ Navbar Styling */
+.navbar {
+  width: 100%;
+  padding: 1rem 2rem;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: rgba(0, 0, 50, 0.8);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links li a:hover {
+  color: #ffc107; /* Yellow hover */
+}
+
+.book-btn {
+  background-color: white;
+  color: navy;
+  padding: 0.4rem 1rem;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.book-btn:hover {
+  background-color: #e0e0e0;
+}
+
+/* ✅ Hero Section */
+.hero {
+  background: url('images/hero-bbg.webp') no-repeat center center/cover;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-top: 70px; /* ✅ Final adjustment for fixed navbar */
+}
+
+.overlay {
+  background-color: rgba(0, 0, 0, 0.6);
+  padding: 2rem;
+  text-align: center;
+  color: white;
+  border-radius: 10px;
+}
+
+.overlay h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.overlay p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.hero-btn {
+  padding: 0.8rem 2rem;
+  background-color: #ffc107;
+  color: black;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.hero-btn:hover {
+  background-color: #e0a800;
+}
+
+.book-btn {
+  background-color: #073752;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+  font-weight: bold;
+  display: inline-block;
+}
+
+.book-btn-hover{
+    background-color: #073752;
+    color: white;
+}
+/* Global: prevent sideways scroll */
+html, body { overflow-x: hidden; }
+
+/* Keep navbar above hero */
+nav, .navbar { position: relative; z-index: 10000; }
+
+/* ===== Phones (≤ 768px) ===== */
+@media (max-width: 768px){
+  /* Logo + menu */
+  .logo{ font-size: 14px; }
+  nav ul{
+    display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center;
+  }
+  nav ul li a{ font-size:14px; padding:6px 8px; }
+
+  /* Hero */
+  .hero{
+    min-height: 88vh;
+    padding: 88px 16px 56px;   /* room below navbar */
+    background-position: center;
+  }
+  .hero-content{
+    max-width: 92%; margin: 0 auto; padding: 14px 12px;
+  }
+  .hero-content h1{ font-size: clamp(26px, 7.5vw, 34px); line-height: 1.15; }
+  .hero-content p{ font-size: 14px; line-height: 1.6; margin-top: 8px; }
+
+  /* Buttons */
+  .btn, .book{
+    display:inline-block; width:100%; text-align:center;
+    padding:10px 16px; font-size:15px; margin-top:12px;
+  }
+}
+
+/* ===== Small phones (≤ 480px) ===== */
+@media (max-width: 480px){
+  .hero{ padding-top: 96px; }               /* a bit more room under nav */
+  .hero-content h1{ font-size: clamp(24px, 8vw, 30px); }
+  nav ul li a{ font-size:13px; }
+}
+
+/* --- Navbar mobile fixes --- */
+nav{ position:relative; z-index:10000; }   /* stay above hero */
+
+@media (max-width: 768px){
+  /* put logo on first row, links wrap to a second row */
+  nav{ display:flex; align-items:center; justify-content:space-between; padding:8px 12px; }
+  nav .logo{ font-size:14px; flex:1 1 auto; }
+
+  nav ul{
+    display:flex;
+    flex-wrap:wrap;           /* allow wrapping so "Contact" doesn’t get cut off */
+    gap:8px 12px;
+    margin:6px 0 0;           /* move links below the logo on small screens */
+    padding:0;
+    list-style:none;
+    flex:0 0 100%;
+  }
+  nav ul li a{
+    font-size:14px;
+    padding:6px 8px;
+  }
+}
+
+/* safety: if it still clips on very narrow phones, allow sideways scroll just for the links row */
+@media (max-width: 360px){
+  nav ul{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+}
+
+/* Keep nav above, but not covering hero */
+nav{ position: relative; z-index: 1000; }
+
+/* If your nav is fixed or sticky, give the hero top space */
+@media (min-width: 0){
+  .hero{ position: relative; padding-top: 96px; } /* adjust if your nav is 60–80px high */
+}
+

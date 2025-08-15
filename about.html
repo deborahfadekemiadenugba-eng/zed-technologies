@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About | Zed Technologies</title>
+
+  <!-- Inter font -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --brand:#073752;
+      --text:#ffffff;
+      --muted:rgba(255,255,255,.82);
+      --card:rgba(255,255,255,.07);
+      --card-border:rgba(255,255,255,.18);
+      --card-hover:rgba(255,255,255,.10);
+    }
+
+    /* Brand & typography (page-scoped) */
+    html,body{
+      margin:0;
+      background:var(--brand);
+      color:var(--text);
+      font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    }
+
+    /* Layout */
+    .about-section{ padding:64px 0; }
+    .about-container{ width:92%; max-width:1180px; margin:0 auto; }
+
+    /* Header */
+    .about-head{ text-align:center; margin-bottom:28px; }
+    .about-head h1{ font-size:2rem; margin:0 0 10px; }
+    .about-head p{ color:var(--muted); line-height:1.7; margin:0 auto; max-width:880px; }
+
+    /* Cards grid */
+    .about-wrap{
+      display:grid; gap:18px;
+      grid-template-columns: 1fr 1fr;
+    }
+    @media (max-width:900px){ .about-wrap{ grid-template-columns:1fr; } }
+
+    .about-card{
+      background:var(--card);
+      border:1px solid var(--card-border);
+      border-radius:14px;
+      padding:18px;
+      transition:transform .25s, background .25s, border-color .25s;
+    }
+    .about-card:hover{
+      transform:translateY(-3px);
+      background:var(--card-hover);
+      border-color:rgba(255,255,255,.28);
+    }
+
+    /* Card header with icon */
+    .about-card-head{
+      display:flex; align-items:center; gap:12px; margin-bottom:8px;
+    }
+    .about-card-head h3{
+      margin:0; font-weight:700; font-size:1.05rem;
+    }
+    .about-icon{
+      width:40px; height:40px; border-radius:10px;
+      display:grid; place-items:center;
+      background: rgba(255,255,255,.14);
+      font-size:20px; line-height:1;
+    }
+
+    .about-card p{ margin:0; color:rgba(255,255,255,.9); line-height:1.8; }
+
+    /* Small screens */
+    @media (max-width:600px){
+      .about-section{ padding:56px 0; }
+      .about-head h1{ font-size:1.6rem; }
+      .about-head p{ font-size:.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- About content (no navbar here) -->
+  <main class="about-section">
+    <div class="about-container">
+      <header class="about-head">
+        <h1>About Zed Technologies</h1>
+        <p>
+          We offer professional IT support whether onsite or remote. We provide prompt response and
+          solutions for all your tech needs—from IT support, cloud &amp; hosting services, software
+          development, cybersecurity, to document management.
+        </p>
+      </header>
+
+      <section class="about-wrap">
+        <article class="about-card">
+          <div class="about-card-head">
+            <div class="about-icon" aria-hidden="true">🎯</div>
+            <h3>Our Mission</h3>
+          </div>
+          <p>Keep people and businesses online, secure, and productive with dependable support and modern, scalable solutions.</p>
+        </article>
+
+        <article class="about-card">
+          <div class="about-card-head">
+            <div class="about-icon" aria-hidden="true">🧰</div>
+            <h3>What We Do</h3>
+          </div>
+          <p>Same‑day support where possible, smart tool selection, and best‑practice security (encryption, backups, access control).</p>
+        </article>
+
+        <article class="about-card">
+          <div class="about-card-head">
+            <div class="about-icon" aria-hidden="true">⚙</div>
+            <h3>How We Work</h3>
+          </div>
+          <p>Start with a quick consultation, choose onsite or remote, then get a tailored plan—from one‑off fixes to ongoing maintenance.</p>
+        </article>
+
+        <article class="about-card">
+          <div class="about-card-head">
+            <div class="about-icon" aria-hidden="true">✉</div>
+            <h3>Contact</h3>
+          </div>
+          <p>Email: <strong>info@zedtechhq.com</strong><br>Instagram: <strong>@zedtechhq</strong></p>
+        </article>
+      </section>
+    </div>
+  </main>
+
+</body>
+</html>

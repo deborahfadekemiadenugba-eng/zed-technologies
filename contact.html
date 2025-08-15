@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact | Zed Technologies</title>
+
+  <!-- Inter font -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --brand:#073752;
+      --text:#ffffff;
+      --muted:rgba(255,255,255,.82);
+      --card:rgba(255,255,255,.07);
+      --card-border:rgba(255,255,255,.18);
+      --card-hover:rgba(255,255,255,.10);
+      --btn:#ffffff;
+      --btn-text:#073752;
+      --btn-muted:rgba(255,255,255,.92);
+    }
+
+    /* Page brand + typography (scoped to this file) */
+    html,body{
+      margin:0;
+      background:var(--brand);
+      color:var(--text);
+      font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    }
+
+    /* Layout */
+    .contact-section{ padding:64px 0; }
+    .contact-container{ width:92%; max-width:1180px; margin:0 auto; }
+
+    .contact-head{ text-align:center; margin-bottom:28px; }
+    .contact-head h1{ font-size:2rem; margin:0 0 10px; }
+    .contact-head p{ color:var(--muted); line-height:1.7; margin:0 auto; max-width:880px; }
+
+    /* Grid: contact methods + form */
+    .contact-grid{
+      display:grid; gap:18px;
+      grid-template-columns: 1fr 1fr;
+    }
+    @media (max-width:900px){
+      .contact-grid{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--card-border);
+      border-radius:14px;
+      padding:18px;
+      transition:transform .25s, background .25s, border-color .25s;
+    }
+    .card:hover{
+      transform:translateY(-3px);
+      background:var(--card-hover);
+      border-color:rgba(255,255,255,.28);
+    }
+
+    .card-head{
+      display:flex; align-items:center; gap:12px; margin-bottom:8px;
+    }
+    .icon{
+      width:40px; height:40px; border-radius:10px;
+      display:grid; place-items:center;
+      background:rgba(255,255,255,.14);
+      font-size:20px; line-height:1;
+    }
+    .card h3{ margin:0; font-size:1.05rem; }
+
+    .card p{ margin:6px 0 0; color:rgba(255,255,255,.9); line-height:1.8; }
+
+    /* Buttons */
+    .btn-row{ display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+    .btn{
+      display:inline-block; text-decoration:none; font-weight:700;
+      padding:10px 14px; border-radius:10px;
+      background:var(--btn); color:var(--btn-text);
+      transition:opacity .2s ease;
+    }
+    .btn:hover{ opacity:.9; }
+    .btn-outline{
+      background:transparent; color:var(--btn-muted);
+      border:1px solid rgba(255,255,255,.4);
+    }
+    .btn-wa{ background:#25D366; color:#0a2b17; } /* WhatsApp style */
+
+    /* Form */
+    .form{
+      display:grid; gap:12px;
+      grid-template-columns: 1fr 1fr;
+    }
+    .form .full{ grid-column:1 / -1; }
+    .form label{ font-weight:600; font-size:.95rem; }
+    .form input, .form textarea, .form select{
+      width:100%; margin-top:6px; padding:12px 12px;
+      border-radius:10px; border:1px solid rgba(255,255,255,.25);
+      background:rgba(255,255,255,.08); color:#fff; font-size:1rem;
+      outline: none;
+    }
+    .form input::placeholder, .form textarea::placeholder{ color:rgba(255,255,255,.65); }
+    .form textarea{ min-height:120px; resize:vertical; }
+    .form .submit-btn{
+      background:#ffffff; color:#073752; border:none; cursor:pointer;
+      font-weight:800; padding:12px 16px; border-radius:10px;
+    }
+    .form .submit-btn:hover{ opacity:.9; }
+
+    @media (max-width:700px){
+      .form{ grid-template-columns:1fr; }
+    }
+
+    /* Small screens */
+    @media (max-width:600px){
+      .contact-section{ padding:56px 0; }
+      .contact-head h1{ font-size:1.6rem; }
+      .contact-head p{ font-size:.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Contact content (no navbar here) -->
+  <main class="contact-section">
+    <div class="contact-container">
+      <header class="contact-head">
+        <h1>Contact Zed Technologies</h1>
+        <p>Choose the channel that’s most convenient for you. For urgent issues, WhatsApp is fastest.</p>
+      </header>
+
+      <div class="contact-grid">
+        <!-- Left: Contact methods -->
+        <section class="card">
+          <div class="card-head">
+            <div class="icon" aria-hidden="true">✉</div>
+            <h3>Email</h3>
+          </div>
+          <p>We typically respond within the same business day.</p>
+          <div class="btn-row">
+            <a class="btn" href="mailto:info@zedtechhq.com?subject=New%20Enquiry%20from%20Website">Email info@zedtechhq.com</a>
+          </div>
+
+          <hr style="border:none; border-top:1px solid rgba(255,255,255,.15); margin:16px 0">
+
+          <div class="card-head">
+            <div class="icon" aria-hidden="true">💬</div>
+            <h3>WhatsApp</h3>
+          </div>
+          <p>Chat with us for quick questions or to book an appointment.</p>
+          <div class="btn-row">
+            
+            <a class="btn btn-wa" href="https://wa.me/2349113394566" target="_blank" rel="noopener">Open WhatsApp</a>
+            <a class="btn-outline" href="https://wa.me/2349113394566?text=Hello%20Zed%20Technologies%2C%20I%27d%20like%20to%20book%20a%20service." target="_blank" rel="noopener">Prefilled Message</a>
+          </div>
+
+          <hr style="border:none; border-top:1px solid rgba(255,255,255,.15); margin:16px 0">
+
+          <div class="card-head">
+            <div class="icon" aria-hidden="true">📸</div>
+            <h3>Instagram</h3>
+          </div>
+          <p>Follow updates and send us a DM.</p>
+          <div class="btn-row">
+            <a class="btn-outline" href="https://instagram.com/zedtechhq" target="_blank" rel="noopener">@zedtechhq</a>
+          </div>
+        </section>
+
+        <!-- Right: Simple contact form (frontend only) -->
+        <section class="card">
+          <div class="card-head">
+            <div class="icon" aria-hidden="true">📝</div>
+            <h3>Send a Message</h3>
+          </div>
+          <form class="form" action="#" method="post">
+            <div>
+              <label for="name">Full Name</label>
+              <input id="name" name="name" type="text" placeholder="John Doe" required>
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required>
+            </div>
+            <div class="full">
+              <label for="subject">Subject</label>
+              <input id="subject" name="subject" type="text" placeholder="How can we help?" required>
+            </div>
+            <div class="full">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Describe your request..."></textarea>
+            </div>
+            <div class="full">
+              <button class="submit-btn" type="submit">Send Message</button>
+            </div>
+          </form>
+          <p style="margin-top:10px; color:rgba(255,255,255,.7); font-size:.9rem">
+            *This form is frontend‑only for now. When you’re ready, we’ll connect it to email or WhatsApp.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

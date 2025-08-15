@@ -1,0 +1,68 @@
+/* === Services page branding === */
+.services-page {
+  background: #073752;
+  color: #ffffff;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Services layout */
+.svc-section { padding: 64px 0; }
+.svc-container { width: 92%; max-width: 1180px; margin: 0 auto; }
+
+.svc-head { text-align: center; margin-bottom: 28px; }
+.svc-head h1 { font-size: 2rem; margin-bottom: 10px; }
+.svc-head p { color: rgba(255, 255, 255, 0.8); }
+
+.svc-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 1024px) { .svc-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .svc-grid { grid-template-columns: 1fr; } }
+
+.svc-card {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 18px;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+.svc-card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.svc-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.svc-card-head h2 {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.svc-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+}
+
+.svc-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.7;
+}
+.two-cols {
+  columns: 2;
+  column-gap: 24px;
+}
+@media (max-width: 700px) {
+  .two-cols { columns: 1; }
+}
